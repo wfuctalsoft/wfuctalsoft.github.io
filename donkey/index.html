@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101524">
+  <title>DONKEY GOD ASHOT TRICK</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="sprite-config.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div>
+          <div class="eyebrow">FANMADE BROWSER GAME</div>
+          <h1>DONKEY GOD ASHOT TRICK</h1>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="top-stat"><span>Уровень</span><strong id="levelValue">1</strong></div>
+        <div class="top-stat"><span>Раунд</span><strong id="roundValue">1</strong></div>
+        <div class="top-stat coins-stat"><span>Монеты</span><strong><span aria-hidden="true">◈</span> <b id="coinsValue">120</b></strong></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="game-column">
+        <div class="arena" id="arena">
+          <div class="arena-glow"></div>
+          <div class="arena-heading">
+            <div>
+              <div class="eyebrow" id="phaseEyebrow">НОВЫЙ РАУНД</div>
+              <h2 id="phaseTitle">Выбери набор эликсиров</h2>
+              <p id="phaseSubtitle">Три случайных флакона. Посмотри на эффекты и подтверди набор.</p>
+            </div>
+            <div class="round-pill" id="roundPill">РАУНД 1</div>
+          </div>
+
+          <div class="curse-banner hidden" id="curseBanner">
+            <div class="curse-icon">☠</div>
+            <div class="curse-copy"><strong id="curseName">Проклятие</strong><span id="curseDescription"></span></div>
+            <button class="button button-small button-ghost" id="rerollCurseButton" type="button">Сменить · 200 ◈</button>
+          </div>
+
+          <div class="donkey-stage">
+            <div class="donkey-speech" id="donkeySpeech">«Ну что, посмотрим, что тут у нас…»</div>
+            <div class="donkey-art-wrap">
+              <div class="donkey-aura"></div>
+              <div class="donkey-fallback" id="donkeyFallback" aria-hidden="true">🐴</div>
+              <img class="donkey-sprite" id="donkeySprite" alt="Осёл" draggable="false">
+              <img class="effect-sprite hidden" id="effectSprite" alt="" draggable="false"><div class="explosion-fallback hidden" id="explosionFallback" aria-hidden="true">✹</div>
+            </div>
+            <div class="donkey-caption"><span class="status-dot"></span> Соперник-ослик</div>
+          </div>
+
+          <div class="table-wrap" aria-hidden="true">
+            <img id="tableSprite" alt="" draggable="false">
+          </div>
+
+          <section class="stage-content" id="stageContent" aria-live="polite"></section>
+          <div class="arena-bottom-note" id="arenaNote">Эффекты — игровые очки, а не реальные напитки.</div>
+        </div>
+
+        <section class="cards-panel cards-hidden" id="cardsPanel">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">ТВОИ ИНСТРУМЕНТЫ</div>
+              <h3>Карты <span class="card-capacity" id="cardCapacity">0 / 3</span></h3>
+            </div>
+            <span class="muted small" id="cardHint">Карты, полученные из флаконов</span>
+          </div>
+          <div class="card-grid" id="cardGrid"></div>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="score-panel panel">
+          <div class="section-heading compact-heading"><div><div class="eyebrow">СОСТОЯНИЕ</div><h3>Табло</h3></div><span class="level-chip" id="levelChip">LVL 1</span></div>
+          <div class="score-row donkey-score-row">
+            <div class="score-label"><span class="score-avatar">🐴</span><div><strong>Ослик</strong><small id="donkeyScoreText">0 / 10</small></div></div>
+            <div class="score-number" id="donkeyScoreNumber">0</div>
+          </div>
+          <div class="meter"><div class="meter-fill donkey-fill" id="donkeyMeter"></div></div>
+          <div class="score-row player-score-row">
+            <div class="score-label"><span class="score-avatar">🧙</span><div><strong>Игрок</strong><small id="playerScoreText">0 / 10</small></div></div>
+            <div class="score-number" id="playerScoreNumber">0</div>
+          </div>
+          <div class="meter"><div class="meter-fill player-fill" id="playerMeter"></div></div>
+          <div class="score-foot"><span>Победы: <b id="winsValue">0</b></span><span>Поражения: <b id="lossesValue">0</b>/3</span></div>
+        </section>
+
+        <section class="inventory-panel panel">
+          <div class="section-heading compact-heading"><div><div class="eyebrow">ПОЛЕЗНОЕ</div><h3>Памятка</h3></div><span class="info-mark">i</span></div>
+          <p>Твоя цель — довести счёт ослика до его лимита, не достигнув собственного лимита раньше него.</p>
+          <div class="rule-line"><span class="rule-symbol positive">＋</span><span>Положительный эффект повышает счёт выбранного участника.</span></div>
+          <div class="rule-line"><span class="rule-symbol negative">−</span><span>Отрицательный эффект уменьшает счёт.</span></div>
+          <div class="rule-line"><span class="rule-symbol neutral">◇</span><span>Сильные флаконы (от +5) приносят по 30 монет за каждый.</span></div>
+        </section>
+
+        <section class="log-panel panel">
+          <div class="section-heading compact-heading"><div><div class="eyebrow">СОБЫТИЯ</div><h3>Журнал</h3></div><button class="text-button" id="clearLogButton" type="button">Очистить</button></div>
+          <div class="event-log" id="eventLog"><p class="log-entry">Игра началась. Удачи!</p></div>
+        </section>
+
+        <button class="restart-button" id="restartButton" type="button">Начать заново</button>
+      </aside>
+    </main>
+
+    <footer class="footer-note">Фанмейд-прототип. Все флаконы и эффекты представлены как вымышленные безалкогольные эликсиры.</footer>
+  </div>
+
+
+  <section class="menu-overlay" id="menuOverlay" aria-label="Главное меню">
+    <div class="menu-vignette"></div>
+    <div class="menu-content">
+      <div class="menu-sigil">✦</div>
+      <p class="menu-kicker">A FANMADE NIGHTMARE GAME</p>
+      <h2 class="menu-title">DONKEY<br><span>GOD</span> ASHOT TRICK</h2>
+      <p class="menu-subtitle">THE TABLE IS SET. THE DONKEY IS WAITING.</p>
+      <div class="menu-rule"></div>
+      <button class="button menu-start-button" id="menuStartButton" type="button">НАЧАТЬ ИГРУ</button>
+      <button class="menu-rules-button" id="menuRulesButton" type="button">ПРАВИЛА</button>
+      <div class="menu-rules hidden" id="menuRules">
+        Выбирай флаконы, используй карты и управляй риском.
+        Доведи счёт ослика до его лимита раньше, чем достигнешь собственного.
+      </div>
+      <p class="menu-footer">ONE TABLE · NINE CARDS · NO MERCY</p>
+    </div>
+  </section>
+
+  <audio id="backgroundMusic" loop preload="none" aria-hidden="true"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="result-banner hidden" id="resultModal" role="status" aria-labelledby="resultTitle">
+    <div class="result-modal">
+      <div class="result-symbol" id="resultSymbol">✦</div>
+      <div class="eyebrow" id="resultEyebrow">РАУНД ЗАВЕРШЁН</div>
+      <h2 id="resultTitle">Победа!</h2>
+      <p id="resultText"></p>
+      <button class="button button-primary" id="resultContinueButton" type="button">Продолжить</button>
+    </div>
+  </div>
+</body>
+</html>
