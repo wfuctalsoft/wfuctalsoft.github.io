@@ -288,7 +288,7 @@
   function getBottlePool() {
     if (!state.curse) return bottleData.filter((item) => item.value === 1 || item.value === 5);
     if (state.curse.id === 'sober') return bottleData.filter((item) => item.value < 0);
-    if (state.curse.id === 'poseidon') return bottleData.filter((item) => ['water4', 'lake'].includes(item.id));
+    if (state.curse.id === 'poseidon') return bottleData.filter((item) => ['four_waters', 'five_lakes'].includes(item.id));
     return bottleData.filter((item) => item.value === 1 || item.value === 5);
   }
 
